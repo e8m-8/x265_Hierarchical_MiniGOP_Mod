@@ -1156,6 +1156,9 @@ typedef struct x265_param
      * Improves compression efficiency, but suitable for low CRF encoding. */
     int       bRefSublayer;
 
+   /* The L1 list for Hierarchical MiniGOP is limited to 2 in order to improve encoding speed*/
+    int       bFastL1RefH;
+
     /*== GOP structure and slice type decisions (lookahead) ==*/
 
     /* Enable open GOP - meaning I slices are not necessarily IDR and thus frames

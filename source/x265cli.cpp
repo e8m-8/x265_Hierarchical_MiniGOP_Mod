@@ -163,6 +163,8 @@ namespace X265_NS {
         H0("\nTemporal / motion search options:\n");
         H0("   --max-merge <1..5>            Maximum number of merge candidates. Default %d\n", param->maxNumMergeCand);
         H0("   --ref <integer>               max number of L0 references to be allowed (1 .. 16) Default %d\n", param->maxNumReferences);
+        H0("   --[no-]fast-l1                max number of L1 references of Hierarchical MiniGOP is limited to 2 to improve speed.\n"
+            "                                  otherwise, using full L1 references list (based on the number of --temporal-layers).\n");
         H0("   --limit-refs <0|1|2|3>        Limit references per depth (1) or CU (2) or both (3). Default %d\n", param->limitReferences);
         H0("   --me <string>                 Motion search method dia hex umh star full. Default %d\n", param->searchMethod);
         H0("-m/--subme <integer>             Amount of subpel refinement to perform (0:least .. 7:most). Default %d \n", param->subpelRefine);

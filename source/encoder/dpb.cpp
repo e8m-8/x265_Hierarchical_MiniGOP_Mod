@@ -300,10 +300,20 @@ void DPB::prepareEncode(Frame *newFrame)
         slice->m_numRefIdx[0] = X265_MIN(newFrame->m_param->maxNumReferences, numRef); // Ensuring L0 contains just the -ve POC
 #if ENABLE_MULTIVIEW || ENABLE_SCC_EXT
     if(slice->m_param->numViews > 1 || !!slice->m_param->bEnableSCC)
-        slice->m_numRefIdx[1] = X265_MIN(newFrame->m_param->bBPyramid ? 3 : 2, slice->m_rps.numberOfPositivePictures + newFrame->refPicSetInterLayer0.size() + newFrame->refPicSetInterLayer1.size());
+    {
+        static int numRefL1 = (newFrame->m_param->bEnableTemporalSubLayers > 3 && newFrame->m_param->bFastL1RefH == 0)
+                                  ? newFrame->m_param->bEnableTemporalSubLayers
+                                  : (newFrame->m_param->bBPyramid ? 3 : 2);
+        slice->m_numRefIdx[1] = X265_MIN(numRefL1, slice->m_rps.numberOfPositivePictures + newFrame->refPicSetInterLayer0.size() + newFrame->refPicSetInterLayer1.size());
+    }
     else
 #endif
-        slice->m_numRefIdx[1] = X265_MIN(newFrame->m_param->bBPyramid ? 2 : 1, slice->m_rps.numberOfPositivePictures);
+    {
+        static int numRefL1 = (newFrame->m_param->bEnableTemporalSubLayers > 3 && newFrame->m_param->bFastL1RefH == 0)
+                                  ? newFrame->m_param->bEnableTemporalSubLayers - 1
+                                  : (newFrame->m_param->bBPyramid ? 2 : 1);
+        slice->m_numRefIdx[1] = X265_MIN(numRefL1, slice->m_rps.numberOfPositivePictures);
+    }
 
     if (slice->m_param->bEnableGPB && type == X265_TYPE_P)
         slice->m_numRefIdx[1] = slice->m_numRefIdx[0];
